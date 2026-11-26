@@ -7,13 +7,13 @@ class EquipmentController extends GetxController {
   var equipmentList = <Equipment>[].obs; 
   // IP dari laravel dijalankan pada flutter run 
   // final String apiUrl = 'http://127.0.0.1:8000/api/equipment';  
-  // final String apiUrl = 'http://mobile-2410020001.test/api/equipment';
+  final String apiUrl = 'http://mobile-2410020001.test/api/equipment';
     //koneksi hp asli
   // final String apiUrl = 'http://192.168.18.68/api/workout_schedules';
   
  
   // untuk  emulator android studio gunakan IP dibawah ini 
-  final String apiUrl = 'http://10.0.2.2/api/equipment'; 
+  // final String apiUrl = 'http://10.0.2.2/api/equipment';
     // Header agar Nginx mengarahkan request ke virtual host Laravel
   final Map<String, String> headers = {
     'Accept': 'application/json',
@@ -28,7 +28,9 @@ class EquipmentController extends GetxController {
   } 
  
   Future<void> tangkapDataequipment() async { 
-    final response = await http.get(Uri.parse(apiUrl), headers: headers,);
+    // final response = await http.get(Uri.parse(apiUrl), headers: headers,);
+    final response = await http.get(Uri.parse(apiUrl));
+
  
     if (response.statusCode == 200) { 
       List<dynamic> data = json.decode(response.body); 

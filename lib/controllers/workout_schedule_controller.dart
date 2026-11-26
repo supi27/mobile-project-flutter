@@ -1,20 +1,20 @@
 import 'package:get/get.dart'; 
 import 'package:http/http.dart' as http; 
 import 'dart:convert'; 
-import '../models/workoutSchedule.dart'; 
- 
+import '../models/workout_schedule.dart';
+
 class WorkoutScheduleController extends GetxController { 
   var scheduleList = <WorkoutSchedule>[].obs; 
   // IP dari laravel dijalankan pada flutter run 
   // final String apiUrl = 'http://127.0.0.1:8000/api/workoutschedule';  
-  // final String apiUrl = 'http://mobile-2410020001.test/api/workout_schedules';
+  final String apiUrl = 'http://mobile-2410020001.test/api/workout_schedules';
   //koneksi hp asli
   // final String apiUrl = 'http://192.168.18.68/api/workout_schedules';
   
   
- 
+
   // untuk  emulator android studio gunakan IP dibawah ini 
-  final String apiUrl = 'http://10.0.2.2/api/workout_schedules'; 
+  // final String apiUrl = 'http://10.0.2.2/api/workout_schedules';
     // Header agar Nginx mengarahkan request ke virtual host Laravel
   final Map<String, String> headers = {
     'Accept': 'application/json',
@@ -29,8 +29,8 @@ class WorkoutScheduleController extends GetxController {
   } 
  
   Future<void> tangkapDataworkoutschedule() async { 
-    final response = await http.get(Uri.parse(apiUrl), headers: headers,);
-    // final response = await http.get(Uri.parse(apiUrl)); 
+    // final response = await http.get(Uri.parse(apiUrl), headers: headers,);
+    final response = await http.get(Uri.parse(apiUrl));
  
     if (response.statusCode == 200) { 
       List<dynamic> data = json.decode(response.body); 
