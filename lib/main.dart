@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'views/equipment_views.dart';
-import 'views/workout_schedule_views.dart';
+import 'views/equipment_views01.dart';
+import 'views/workout_schedule_views01.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,12 +22,12 @@ class MyApp extends StatelessWidget {
       getPages: [
         GetPage(
           name: '/equipment',
-          page: () => EquipmentViews(),
+          page: () => EquipmentView(),
         ),
 
         GetPage(
           name: '/workout_schedules',
-          page: () => WorkoutScheduleViews(),
+          page: () => WorkoutScheduleView(),
         ),
       ],
     );

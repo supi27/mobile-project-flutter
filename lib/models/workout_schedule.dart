@@ -1,4 +1,4 @@
-class WorkoutSchedule { 
+class WorkoutSchedule {
   final int? id; 
   final String day; 
   final String category; 
