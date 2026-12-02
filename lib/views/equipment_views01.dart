@@ -40,6 +40,12 @@ class EquipmentView extends StatelessWidget {
                   final equipment = controller.equipmentList[index];
                   final imageUrl = equipment.imagePath?.trim();
                   final hasImage = imageUrl != null && imageUrl.isNotEmpty;
+                  final fallbackIcon = SvgPicture.network(
+                    'https://www.svgrepo.com/show/449444/user-graduate.svg',
+                    width: 42,
+                    height: 42,
+                    semanticsLabel: 'Foto equipment',
+                  );
                   return Card(
                     margin: EdgeInsets.all(10),
                     elevation: 5,
@@ -56,23 +62,14 @@ class EquipmentView extends StatelessWidget {
                                       width: 60,
                                       height: 60,
                                       fit: BoxFit.cover,
-                                      errorBuilder:
-                                          (context, error, stackTrace) {
-                                        return SvgPicture.network(
-                                          'https://www.svgrepo.com/show/547249/dumbbell.svg',
-                                          width: 42,
-                                          height: 42,
-                                          semanticsLabel: 'Foto equipment',
-                                        );
-                                      },
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) => fallbackIcon,
                                     ),
                                   )
-                                : SvgPicture.network(
-                                    'https://www.svgrepo.com/show/449444/user-graduate.svg',
-                                    width: 42,
-                                    height: 42,
-                                    semanticsLabel: 'Foto equipment',
-                                  ),
+                                : fallbackIcon,
                           ),
                           SizedBox(width: 10),
                           Expanded(
