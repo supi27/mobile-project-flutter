@@ -7,7 +7,7 @@ class WorkoutScheduleController extends GetxController {
   var scheduleList = <WorkoutSchedule>[].obs; 
   // IP dari laravel dijalankan pada flutter run 
   // final String apiUrl = 'http://127.0.0.1:8000/api/workoutschedule';  
-  final String apiUrl = 'http://mobile-2410020001.test/api/workout_schedules';
+  final String apiUrl = 'http://mobile-2410020001-laravel.test/api/workout_schedules';
   //koneksi hp asli
   // final String apiUrl = 'http://192.168.18.68/api/workout_schedules';
   

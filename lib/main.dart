@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'views/equipment_views01.dart';
-import 'views/workout_schedule_views01.dart';
+import 'views/homescreen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,20 +14,10 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Aplikasi Gym',
-
-      initialRoute: '/equipment',
-
-      getPages: [
-        GetPage(
-          name: '/equipment',
-          page: () => EquipmentView(),
-        ),
-
-        GetPage(
-          name: '/workout_schedules',
-          page: () => WorkoutScheduleView(),
-        ),
-      ],
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: HomeScreen(),
     );
   }
 }
